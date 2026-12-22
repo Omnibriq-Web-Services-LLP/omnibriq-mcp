@@ -28,7 +28,7 @@ const ALLOWED_FILES = [
   /^\.github\/CODEOWNERS$/,
   /^\.github\/workflows\/guard\.yml$/,
   /^scripts\/(check|guard)\.mjs$/,
-  /^claude\/omnibriq\/(\.claude-plugin\/plugin\.json|\.mcp\.json|LICENSE|README\.md)$/,
+  /^claude\/omnibriq\/(\.claude-plugin\/(plugin\.json|icon\.png)|\.mcp\.json|LICENSE|README\.md)$/,
   /^chatgpt\/omnibriq\/(plugin\.json|mcp\.json|LICENSE)$/,
   /^(claude|chatgpt)\/omnibriq\/assets\/[a-z0-9-]+\.png$/,
   /^(claude|chatgpt)\/omnibriq\/skills\/[a-z0-9-]+\/SKILL\.md$/,
