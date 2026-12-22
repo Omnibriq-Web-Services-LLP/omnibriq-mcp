@@ -62,7 +62,7 @@ const EXACT = {
 // Fields that only describe the plugin. Anything that adds a component (hooks, commands, agents, servers) is refused.
 const INFO = ['name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords'];
 const PLUGIN_KEYS = {
-  'claude/omnibriq/.claude-plugin/plugin.json': [...INFO, 'displayName', 'privacyPolicyUrl'],
+  'claude/omnibriq/.claude-plugin/plugin.json': [...INFO, 'displayName', 'privacyPolicyUrl', 'termsOfServiceUrl', 'supportUrl', 'documentationUrl'],
   'chatgpt/omnibriq/plugin.json': [...INFO, '$schema', 'extensions'],
 };
 
