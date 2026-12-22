@@ -1,0 +1,13 @@
+{
+  "name": "omnibriq",
+  "description": "Omnibriq for Claude: run your business on WhatsApp.",
+  "owner": { "name": "Omnibriq Web Services LLP", "email": "support@omnibriq.com" },
+  "plugins": [
+    {
+      "name": "omnibriq",
+      "source": "./claude/omnibriq",
+      "description": "Customer chats, leads, orders, menus, templates, campaigns, bots and reports in your Omnibriq workspace.",
+      "category": "productivity"
+    }
+  ]
+}

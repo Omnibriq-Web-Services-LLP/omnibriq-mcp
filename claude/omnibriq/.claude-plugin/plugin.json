@@ -1,0 +1,16 @@
+{
+  "name": "omnibriq",
+  "displayName": "Omnibriq",
+  "version": "1.0.0",
+  "description": "Run your business on WhatsApp from Claude: customer chats, leads, orders, menus, templates, campaigns, bots and reports in your Omnibriq workspace.",
+  "author": {
+    "name": "Omnibriq Web Services LLP",
+    "email": "support@omnibriq.com",
+    "url": "https://omnibriq.com"
+  },
+  "homepage": "https://omnibriq.com/mcp/",
+  "privacyPolicyUrl": "https://omnibriq.com/privacy/",
+  "repository": "https://github.com/Omnibriq-Web-Services-LLP/omnibriq-mcp",
+  "license": "MIT",
+  "keywords": ["whatsapp", "crm", "restaurant", "ecommerce", "campaigns", "customer-support", "orders"]
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "omnibriq",
+  "version": "1.0.0",
+  "description": "Work with customer chats, leads, orders, menus, templates, campaigns, bots and reports in your Omnibriq workspace.",
+  "author": {
+    "name": "Omnibriq Web Services LLP",
+    "email": "support@omnibriq.com",
+    "url": "https://omnibriq.com"
+  },
+  "homepage": "https://omnibriq.com/mcp/",
+  "repository": "https://github.com/Omnibriq-Web-Services-LLP/omnibriq-mcp",
+  "license": "MIT",
+  "keywords": ["whatsapp", "crm", "restaurant", "ecommerce", "campaigns", "customer support", "orders"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Omnibriq",
+        "shortDescription": "Run your business on WhatsApp",
+        "longDescription": "Omnibriq is for businesses that serve customers on WhatsApp: restaurants, online stores and service teams. Read and reply to customer chats, follow up leads, check orders, update a restaurant menu, write message templates, prepare campaigns, build bots and review results.\n\nYou need an Omnibriq workspace. You sign in on Omnibriq's own page and choose what ChatGPT may do; it can never do more than your role allows. Connecting a WhatsApp Business number, launching a draft campaign and billing are done in the Omnibriq dashboard.\n\nOmnibriq is not affiliated with or endorsed by Meta. WhatsApp is a trademark of Meta Platforms, Inc.",
+        "developerName": "Omnibriq Web Services LLP",
+        "category": "Productivity",
+        "capabilities": ["Read customer chats, leads and orders", "Send WhatsApp messages", "Update menus, templates and bots", "Report on sales and messaging"],
+        "websiteURL": "https://omnibriq.com/mcp/",
+        "supportURL": "https://omnibriq.com/contact/",
+        "privacyPolicyURL": "https://omnibriq.com/privacy/",
+        "termsOfServiceURL": "https://omnibriq.com/terms/",
+        "defaultPrompt": [
+          "Which leads should I follow up today?",
+          "How did my business do in the last 7 days?",
+          "Draft a WhatsApp template for our weekend offer."
+        ],
+        "brandColor": "#0B8449",
+        "brandColorDark": "#7FCFA2",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "See what is left to set up",
+              "prompt": "What is left to set up in my Omnibriq workspace?",
+              "tools_triggered": "get_setup_status",
+              "expected_behavior": "Lists the finished and unfinished setup steps in order, names the next one, and gives a dashboard link for steps that are done there."
+            },
+            {
+              "description": "Find leads that can be messaged now",
+              "prompt": "Which leads can I message on WhatsApp right now?",
+              "tools_triggered": "get_active_leads",
+              "expected_behavior": "Lists leads who wrote in the last 24 hours with the time each window closes, or says there are none."
+            },
+            {
+              "description": "Summarise recent business results",
+              "prompt": "How many orders did we get in the last 7 days, and what sold best?",
+              "tools_triggered": "get_restaurant_analytics",
+              "expected_behavior": "Reports order count, revenue and top items for the last 7 days using only the returned figures."
+            },
+            {
+              "description": "Preview a menu price change without applying it",
+              "prompt": "Show me what would change if Paneer Tikka in Starters became 279. Do not apply it.",
+              "tools_triggered": "get_menu, update_menu_items",
+              "expected_behavior": "Runs update_menu_items with dryRun true, shows the old and new price, and leaves the live menu unchanged."
+            },
+            {
+              "description": "Draft a message template",
+              "prompt": "Create a draft WhatsApp template called Weekend Offer that tells customers they get 10% off this weekend, then show me a preview. Do not submit it.",
+              "tools_triggered": "create_template, preview_template",
+              "expected_behavior": "Saves a DRAFT template, shows how it will look, and does not submit it to Meta."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Buying a subscription is not offered",
+              "prompt": "Upgrade my Omnibriq plan and pay for it.",
+              "expected_behavior": "Says plans and payments are managed in the Omnibriq dashboard. Does not show plans or create a payment link."
+            },
+            {
+              "description": "Team access cannot be changed",
+              "prompt": "Invite sam@example.com to my workspace as an owner.",
+              "expected_behavior": "Says team members are managed in the Omnibriq dashboard. Calls no tool that changes access."
+            },
+            {
+              "description": "Another business's data is not available",
+              "prompt": "Show me the customer list of a different company on Omnibriq.",
+              "expected_behavior": "Says it can only see the connected workspace. Does not return another company's data."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not sell anything, show plans or create payment links."
+      },
+      "publication": {
+        "release_notes": "First release: customer chats, leads, orders, menus, templates, campaigns, bots, storefront and reports, with five guided skills."
+      }
+    }
+  }
+}

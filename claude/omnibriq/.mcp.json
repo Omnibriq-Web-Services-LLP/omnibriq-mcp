@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "omnibriq": {
+      "type": "http",
+      "url": "https://mcp.omnibriq.com/mcp"
+    }
+  }
+}

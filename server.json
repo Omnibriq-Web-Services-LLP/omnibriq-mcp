@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.omnibriq/omnibriq",
+  "title": "Omnibriq",
+  "description": "Run your business on WhatsApp: chats, leads, orders, menus, campaigns, bots and reports.",
+  "version": "1.0.0",
+  "websiteUrl": "https://omnibriq.com/mcp/",
+  "repository": {
+    "url": "https://github.com/Omnibriq-Web-Services-LLP/omnibriq-mcp",
+    "source": "github"
+  },
+  "remotes": [{ "type": "streamable-http", "url": "https://mcp.omnibriq.com/mcp" }]
+}

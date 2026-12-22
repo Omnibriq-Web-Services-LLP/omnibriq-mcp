@@ -1,0 +1,38 @@
+name: Guard
+
+# pull_request_target runs this file and the guard from main, not from the pull request, so a
+# pull request cannot switch off its own check. That is only safe while two things stay true:
+#   - the pull request's files are read as data and never checked out or run
+#   - the token can only read
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the pull request
+        if: github.event_name == 'pull_request_target'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "refs/pull/$PR/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA"
+          node scripts/guard.mjs "$HEAD_SHA" HEAD
+      - name: Check main
+        if: github.event_name == 'push'
+        run: |
+          node scripts/guard.mjs HEAD
+          node scripts/check.mjs

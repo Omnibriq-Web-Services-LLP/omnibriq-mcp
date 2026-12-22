@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "omnibriq": {
+      "type": "streamable-http",
+      "url": "https://mcp.omnibriq.com/chatgpt/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationUrl": "https://api.omnibriq.com/oauth/authorize",
+            "tokenUrl": "https://api.omnibriq.com/oauth/token",
+            "registrationUrl": "https://api.omnibriq.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}
