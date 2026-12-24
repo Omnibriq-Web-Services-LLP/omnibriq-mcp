@@ -1,7 +1,7 @@
 {
   "name": "omnibriq",
-  "displayName": "Omnibriq: WhatsApp CRM, Orders & Campaigns",
-  "version": "1.0.1",
+  "displayName": "Omnibriq",
+  "version": "1.0.2",
   "description": "Run your business on WhatsApp from Claude: customer chats, leads, orders, menus, templates, campaigns, bots and reports in your Omnibriq workspace.",
   "author": {
     "name": "Omnibriq Web Services LLP",
