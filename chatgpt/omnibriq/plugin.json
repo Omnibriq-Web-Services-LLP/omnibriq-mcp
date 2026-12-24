@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "omnibriq",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Work with customer chats, leads, orders, menus, templates, campaigns, bots and reports in your Omnibriq workspace.",
   "author": {
     "name": "Omnibriq Web Services LLP",

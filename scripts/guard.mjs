@@ -62,7 +62,7 @@ const EXACT = {
 // Fields that only describe the plugin. Anything that adds a component (hooks, commands, agents, servers) is refused.
 const INFO = ['name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords'];
 const PLUGIN_KEYS = {
-  'claude/omnibriq/.claude-plugin/plugin.json': [...INFO, 'displayName', 'privacyPolicyUrl', 'termsOfServiceUrl', 'supportUrl', 'documentationUrl'],
+  'claude/omnibriq/.claude-plugin/plugin.json': [...INFO, 'displayName', 'icon', 'privacyPolicyUrl', 'termsOfServiceUrl', 'supportUrl', 'documentationUrl'],
   'chatgpt/omnibriq/plugin.json': [...INFO, '$schema', 'extensions'],
 };
 
@@ -144,6 +144,7 @@ for (const { mode, id, path } of files) {
   if (PLUGIN_KEYS[path]) {
     for (const key of Object.keys(data)) if (!PLUGIN_KEYS[path].includes(key)) fail(shown, `field ${JSON.stringify(key)} is not allowed`);
   }
+  if (path === 'claude/omnibriq/.claude-plugin/plugin.json' && data.icon !== './.claude-plugin/icon.png') fail(shown, 'the icon must be ./.claude-plugin/icon.png');
   if (path === 'chatgpt/omnibriq/plugin.json') {
     const ext = data.extensions ?? {};
     for (const key of Object.keys(ext)) if (key !== 'com.openai') fail(shown, `extension ${JSON.stringify(key)} is not allowed`);
